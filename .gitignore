@@ -1,0 +1,98 @@
+# ==========================================
+# Python
+# ==========================================
+
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ==========================================
+# C++
+# ==========================================
+
+*.obj
+*.o
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+*.out
+
+# Build directories
+build/
+cmake-build-*/
+out/
+
+# ==========================================
+# MQL5 / MetaTrader 5
+# ==========================================
+
+*.ex5
+*.ex4
+
+# Tester and optimization output
+Tester/
+MQL5/Logs/
+MQL5/Profiles/Tester/
+
+# ==========================================
+# Visual Studio
+# ==========================================
+
+.vs/
+[Bb]in/
+[Oo]bj/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ==========================================
+# Visual Studio Code
+# ==========================================
+
+.vscode/
+
+# ==========================================
+# Operating System
+# ==========================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.old
+
+# ==========================================
+# Local environment / secrets
+# ==========================================
+
+.env
+.env.*
+!.env.example
