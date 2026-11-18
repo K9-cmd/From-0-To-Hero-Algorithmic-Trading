@@ -8,7 +8,7 @@
 //+-----------------------------------------------------------+
 //+-----------------------------------------------------------+
 // Switches automation
-double GetAppliedPrice(ENUM_APPLIED_PRICE applied, const double &open[], const double &high[], const double &low[], const double &close[], int i){
+double GetAppliedPrice(ENUM_APPLIED_PRICE Applied, const double &open[], const double &high[], const double &low[], const double &close[], int i){
     switch(applied){
         case PRICE_OPEN:
             return open[i];
