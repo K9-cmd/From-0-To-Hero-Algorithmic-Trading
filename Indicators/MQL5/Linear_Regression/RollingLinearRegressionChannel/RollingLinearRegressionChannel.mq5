@@ -115,7 +115,7 @@ int  OnCalculate(
         double price = 0.0;
 
         for(int j = 0; j < NPeriod; j++){
-            price = GetAppliedPrice(AppliedPrice, open, high, low, close, i+j);
+            price = GetAppliedPrice(Applied, open, high, low, close, i+j);
 
             SumX    += j;
             SumY    += price;
@@ -127,7 +127,7 @@ int  OnCalculate(
         double Intercept       = (SumY - (RegressionSlope * SumX)) / NPeriod;
 
         for(int j = 0; j < NPeriod; j++){
-            price = GetAppliedPrice(AppliedPrice, open, high, low, close, i+j);
+            price = GetAppliedPrice(Applied, open, high, low, close, i+j);
 
             double Predicted       = Intercept + (RegressionSlope * j);
             double Residual        = price - Predicted;

@@ -117,6 +117,8 @@ Usage notes:
 Important:
 There are functions included from MQH file named "MQL5Checks.mqh", make sure to have it in your include folder located in your MT5 root folder. If you do not properly install the file, you will encounter errors with compiling, and even if you somehow compile it (which i doubt), you will face price input failures that will result in a non-working indicator. 
 
+The needed include file is located in this repository under "Modules/MQL5/" and is named "MQL5Checks.mqh"
+
 There are no more dependencies for this indicator
 
 Misc Information:
