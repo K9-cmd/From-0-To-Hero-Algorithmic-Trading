@@ -41,13 +41,13 @@ double RollingLRLowerLine[];
 #property indicator_type3   DRAW_LINE
 #property indicator_color3  clrBlue
 #property indicator_style3  STYLE_SOLID
-#property indicator_width   2
+#property indicator_width3   2
 
 //+-----------------------------------------------------------+
 //+-----------------------------------------------------------+
 // Inputs
 
-input group                 "Rate of Change Settings"
+input group                 "Linear Regression Settings"
 input int                   NPeriod  =       10;             // N Period
 input double                STDV     =       1.0;            // STDV for channel
 input ENUM_APPLIED_PRICE    Applied  =       PRICE_CLOSE;    // Applied price
@@ -57,8 +57,13 @@ input ENUM_APPLIED_PRICE    Applied  =       PRICE_CLOSE;    // Applied price
 // OnInit() Function
 
 int OnInit(void){
-    if(NPeriod <= 0){
-        Print("Invalid N Period");
+    if(NPeriod < 3){
+        Print("N Period must be at least 3");
+        return INIT_PARAMETERS_INCORRECT;
+    }
+
+    if(STDV <= 0.0){
+        Print("STDV settings are invalid");
         return INIT_PARAMETERS_INCORRECT;
     }
 
@@ -67,8 +72,8 @@ int OnInit(void){
     ArraySetAsSeries(RollingLRLowerLine, true);
 
     SetIndexBuffer(0, RollingLRMainLine,  INDICATOR_DATA);
-    SetIndexBuffer(1, RollingLRLowerLine, INDICATOR_DATA);
-    SetIndexBuffer(2, RollingLRUpperLine, INDICATOR_DATA);
+    SetIndexBuffer(1, RollingLRUpperLine, INDICATOR_DATA);
+    SetIndexBuffer(2, RollingLRLowerLine, INDICATOR_DATA);
 
     IndicatorSetString(INDICATOR_SHORTNAME, "iRLR");
 
@@ -96,12 +101,11 @@ int  OnCalculate(
     ArraySetAsSeries(low, true);
     ArraySetAsSeries(close, true);
 
-    limit = rates_total - (NPeriod + 1);
-
-    if(rates_total < limit){
-        Print("Not enough data");
+    if(rates_total < NPeriod){
         return 0;
     }
+
+    int limit = rates_total - NPeriod + 1;
 
 
     for(int i = 0; i < limit; i++){
@@ -136,9 +140,9 @@ int  OnCalculate(
 
         double StandardError       = MathSqrt(RSS / (NPeriod - 2));
 
-        MiddleRL        = Intercept + (RegressionSlope * (NPeriod - 1)):
-        UpperRL         = MiddleRL  + (StdDev * StandardError);
-        LowerRL         = MiddleRL  - (StdDev * StandardError);
+        double MiddleRL        = Intercept + (RegressionSlope * (NPeriod - 1));
+        double UpperRL         = MiddleRL  + (STDV * StandardError);
+        double LowerRL         = MiddleRL  - (STDV * StandardError);
 
         RollingLRMainLine[i]    = MiddleRL;
         RollingLRUpperLine[i]   = UpperRL;
@@ -152,6 +156,6 @@ int  OnCalculate(
 // OnDeinit() Function
 
 void OnDeinit(const int reason){
-    string reason = GetDeinitReasonText(reason);
-    Print(reason);
+    string Deinitreason = GetDeinitReasonText(reason);
+    Print(Deinitreason);
 }
