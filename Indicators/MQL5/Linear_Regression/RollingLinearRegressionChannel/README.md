@@ -18,10 +18,10 @@ $$
 $$
 
 Where:
-- (a) = Intercept
-- (b) = Slope
-- (x) = Observation index
-- (\hat{y}) = Predicted price
+- $$(a)$$ = Intercept
+- $$(b)$$ = Slope
+- $$(x)$$ = Observation index
+- $$(\hat{y})$$ = Predicted price
 
 Summations used:
 

@@ -16,9 +16,9 @@ r_t=\ln\left(\frac{P_t}{P_{t-1}}\right)
 $$
 
 Where:
-- \(P_t\) = Current price
-- \(P_{t-1}\) = Previous price
-- \(r_t\) = Logarithmic return
+- $$\(P_t\)$$ = Current price
+- $$\(P_{t-1}\)$$ = Previous price
+- $$\(r_t\)$$ = Logarithmic return
 
 Mean Return calculation for each subwindow:
 
@@ -57,10 +57,10 @@ $$
 $$
 
 Where:
-- \(n\) = Subwindow length
-- \(M\) = Number of valid subwindows at the selected scale
-- \(R_k(n)\) = Range of cumulative deviations for subwindow \(k\)
-- \(S_k(n)\) = Standard deviation of returns for subwindow \(k\)
+- $$\(n\)$$ = Subwindow length
+- $$\(M\)$$ = Number of valid subwindows at the selected scale
+- $$\(R_k(n)\)$$ = Range of cumulative deviations for subwindow \(k\)
+- $$\(S_k(n)\)$$ = Standard deviation of returns for subwindow \(k\)
 
 The relationship between the Rescaled Range and the window scale is approximated by:
 
@@ -75,9 +75,9 @@ $$
 $$
 
 Where:
-- \(H\) = Hurst Exponent
-- \(c\) = Scaling constant
-- \(n\) = Subwindow length
+- $$\(H\)$$ = Hurst Exponent
+- $$\(c\)$$ = Scaling constant
+- $$\(n\)$$ = Subwindow length
 
 The Hurst Exponent is estimated as the slope of the linear regression between the logarithmic scales and logarithmic average Rescaled Ranges.
 
