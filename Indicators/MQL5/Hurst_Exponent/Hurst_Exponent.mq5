@@ -57,8 +57,8 @@ int OnInit(void){
         return INIT_PARAMETERS_INCORRECT;
     }
 
-    ArraySetAsSeries(HurstExponentBuffer, true);
     SetIndexBuffer(0, HurstExponentBuffer, INDICATOR_DATA);
+    ArraySetAsSeries(HurstExponentBuffer, true);
 
     PlotIndexSetDouble(0, PLOT_EMPTY_VALUE, EMPTY_VALUE);
 

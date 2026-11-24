@@ -67,13 +67,13 @@ int OnInit(void){
         return INIT_PARAMETERS_INCORRECT;
     }
 
-    ArraySetAsSeries(RollingLRMainLine, true);
-    ArraySetAsSeries(RollingLRUpperLine, true);
-    ArraySetAsSeries(RollingLRLowerLine, true);
-
     SetIndexBuffer(0, RollingLRMainLine,  INDICATOR_DATA);
     SetIndexBuffer(1, RollingLRUpperLine, INDICATOR_DATA);
     SetIndexBuffer(2, RollingLRLowerLine, INDICATOR_DATA);
+
+    ArraySetAsSeries(RollingLRMainLine, true);
+    ArraySetAsSeries(RollingLRUpperLine, true);
+    ArraySetAsSeries(RollingLRLowerLine, true);
 
     IndicatorSetString(INDICATOR_SHORTNAME, "iRLR");
 
