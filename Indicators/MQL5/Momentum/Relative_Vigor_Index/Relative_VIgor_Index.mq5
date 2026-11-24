@@ -53,11 +53,11 @@ int OnInit(void){
         return INIT_PARAMETERS_INCORRECT;
     }
 
-    ArraySetAsSeries(RVIBuffer, true);
-    ArraySetAsSeries(RVISignalBuffer, true);
-
     SetIndexBuffer(0, RVIBuffer, INDICATOR_DATA);
     SetIndexBuffer(1, RVISignalBuffer, INDICATOR_DATA);
+
+    ArraySetAsSeries(RVIBuffer, true);
+    ArraySetAsSeries(RVISignalBuffer, true);
 
     PlotIndexSetDouble(0, PLOT_EMPTY_VALUE, EMPTY_VALUE);
     PlotIndexSetDouble(1, PLOT_EMPTY_VALUE, EMPTY_VALUE);

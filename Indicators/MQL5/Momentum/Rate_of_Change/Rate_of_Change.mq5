@@ -47,8 +47,9 @@ int OnInit(void){
         return INIT_PARAMETERS_INCORRECT;
     }
 
-    ArraySetAsSeries(ROCBuffer, true);
     SetIndexBuffer(0, ROCBuffer, INDICATOR_DATA);
+
+    ArraySetAsSeries(ROCBuffer, true);
     
     PlotIndexSetDouble(0, PLOT_EMPTY_VALUE, EMPTY_VALUE);
 
