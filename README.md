@@ -1,22 +1,103 @@
-# From-0-To-Hero-Algorithmic-Trading
-A free, open-source collection of trading indicators for MetaTrader 5, written in MQL5. I'm building it in public as I learn and improve, starting from the basics and working toward more advanced, systematic approaches.
+# From 0 To Hero - Algorithmic Trading
 
-Future and current indicators, algorithms and modules may and will eventually consist of statistical approaches, mathematical models, studies (such as SSRN) and other interesting stuff!
+[![MQL5](https://img.shields.io/badge/Language-MQL5-blue)](https://www.mql5.com/en/docs)
+[![Platform](https://img.shields.io/badge/Platform-MetaTrader%205-blue)](https://www.metatrader5.com/)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-In%20Development-orange)](https://github.com/K9-cmd/From-0-To-Hero-Algorithmic-Trading)
 
-Status:
-- This is a work in progress. Indicators may have bugs, and I add and change things regularly.
-- These tools are for learning and research. They are **not** trading signals, and I make no claims about profitability.
-- Test everything on a demo account first, and tell me if you find a bug by opening an issue.
+A collection of custom MQL5 indicators, statistical tools, mathematical implementations, and reusable modules for algorithmic trading.
 
-For any feedback, criticism and suggestions im fully open. Any bugs you find, please report them and i will get them patched as fast as i can!
+This project focuses on understanding and implementing quantitative concepts through clean code, mathematical accuracy, and proper documentation.
 
-# Disclaimer
-**Educational purposes only.** Everything in this repository, including code, indicators, strategies, and documentation, is provided for educational and informational purposes. It is **not** financial, investment, tax, or legal advice, and nothing here is a recommendation to buy or sell any asset.
+---
 
-**Trading involves risk.** You can lose some or all of your capital. Past performance, including backtested or historical results, does not guarantee future results. Backtests can be misleading because of overfitting, look-ahead bias, survivorship bias, and unrealistic assumptions about costs and execution.
+## Project Scope
 
-**No warranty.** The software is provided "as is", without warranty of any kind, express or implied. It may contain bugs or errors. Test everything on a demo account before using it with real money.
+The repository covers several areas of algorithmic trading:
 
-**No liability.** The author and contributors are not liable for any losses or damages arising from the use of this code or its results. You are solely responsible for your own trading decisions and for any code you run.
+- **Technical Indicators:** Custom implementations of technical analysis tools.
+- **Statistics:** Statistical methods and measurements applied to financial data.
+- **Mathematical Models:** Mathematical concepts used in quantitative analysis.
+- **Reusable Modules:** Shared functions and utilities for MQL5 development.
+- **Research:** Exploring and implementing different approaches to market analysis.
 
-**Do your own research** and consult a licensed professional before making financial decisions.
+The project is continuously evolving, with new implementations and improvements added over time.
+
+## Repository Structure
+
+```text
+From-0-To-Hero-Algorithmic-Trading/
+│
+├── Indicators/
+│   └── MQL5/
+│       ├── Momentum/
+│       ├── Statistics/
+│       └── ...
+│
+├── Modules/
+│   └── MQL5/
+│
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+- `Indicators/` - Custom MQL5 indicators organized by category.
+- `Modules/` - Reusable functions and supporting code.
+
+## Development Standards
+
+Implementations aim to follow a consistent set of coding practices:
+
+- Modular code with separate calculation functions.
+- Clear naming conventions and readable structure.
+- Proper input validation and boundary checks.
+- Correct indicator buffer initialization and management.
+- Avoiding unnecessary calculations and code duplication.
+- Mathematical formulas documented alongside their implementations.
+
+## Testing & Quality Control
+Each implementation is released only when it compiles with 0 errors and 0 warnings as minimum benchmark, most if not all tools currently stored here should be checked individually for working calculations and display of data.
+
+Personally i just upload them when i verified the following points:
+
+- Compiles 0 errors and 0 warnings (Ofcourse doesn't always prove that it works correctly)
+- No library <include> problems or indirect problems caused from 3rd party modules
+- Correct calculation and code structure
+- Sufficient error handling
+
+Therefore you should always perform tests and treat any file here stored as not fully tested and proven to work. Please backtest them before trusting them with your own money!
+
+## Roadmap
+
+Planned development includes:
+
+- Expanding the technical indicator collection.
+- Developing statistical and mathematical tools.
+- Building reusable MQL5 modules and libraries.
+- Improving testing and verification.
+- Exploring more advanced algorithmic trading concepts.
+
+## Bug Reports & Feedback
+
+Found a bug or have a suggestion?
+
+Feel free to open a [GitHub Issue](https://github.com/K9-cmd/From-0-To-Hero-Algorithmic-Trading/issues).
+
+Please include the affected implementation, a description of the problem, and steps to reproduce it where possible.
+
+All contributions and proposed changes are subject to maintainer review.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+## Disclaimer
+
+All code and implementations are provided for educational and informational purposes only.
+
+Nothing in this repository constitutes financial or investment advice. Trading involves risk, and past or backtested performance does not guarantee future results.
+
+Backtests may be affected by overfitting, look-ahead bias, survivorship bias, and unrealistic execution assumptions.
+
+The software is provided "as is", without warranties of any kind. Users are responsible for testing and verifying implementations before use and for their own trading decisions.
