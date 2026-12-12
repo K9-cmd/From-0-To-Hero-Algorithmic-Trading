@@ -111,8 +111,11 @@ void CalculateR2(
             continue;
         }
 
-        // TODO: Protect against floating-point rounding, later down the road
-        R2Buffer[i] = 1.0 - (SSRes / SSTot);
+        double R2 = 1.0 - (SSRes / SSTot);
+
+        R2 = MathMax(0.0, MathMin(1.0, R2));
+
+        R2Buffer[i] = R2
     }
 }
 
