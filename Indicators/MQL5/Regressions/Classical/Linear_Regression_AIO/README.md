@@ -1,12 +1,14 @@
 # Linear Regression - Overview and Documentation
 
-Custom MQL5-coded indicator that calculates a complete rolling linear regression model using the selected applied price. It combines the Ordinary Least Squares (OLS) regression slope, intercept, coefficient of determination (R-Squared), residual, standard error, and forecast into a single indicator.
+Custom MQL5-coded indicator that calculates a complete rolling linear regression model using the selected applied price. It combines the Ordinary Least Squares (OLS) regression slope, intercept, coefficient of determination (R-Squared), residual, standard error, and forecast into a single indicator. It also includes optional upper and lower regression channels calculated using the standard deviation of the regression residuals.
 
-The indicator has 3 configurable inputs:
+The indicator has 5 configurable inputs:
 
 - Applied: Determines the applied price used in the regression calculation. Default: PRICE_CLOSE.
 - NPeriod: Defines the lookback period used to calculate the linear regression model. Default: 20. Minimum: 3.
 - ForecastP: Defines the number of periods ahead for the regression forecast projection. Default: 1. Minimum: 1.
+- ShowChannels: Enables or disables the display of the upper and lower regression channels. Default: true.
+- ChannelMultiplier: Determines the width of the regression channels by multiplying the residual standard deviation. Default: 2.0.
 
 The linear regression model is calculated using the following equation:
 
@@ -134,6 +136,44 @@ N-2 &- \text{Degrees of freedom.}
 \end{aligned}
 $$
 
+The residual standard deviation used for the regression channels is calculated using:
+
+$$
+STDV = \sqrt{\frac{SS_{res}}{N}}
+$$
+
+Where:
+
+$$
+\begin{aligned}
+STDV &- \text{Standard deviation of the regression residuals.}\\
+SS_{res} &- \text{Residual sum of squares.}\\
+N &- \text{Selected lookback period.}
+\end{aligned}
+$$
+
+The upper and lower regression channels are calculated using:
+
+$$
+UpperChannel = \hat{y} + (STDV \times M)
+$$
+
+$$
+LowerChannel = \hat{y} - (STDV \times M)
+$$
+
+Where:
+
+$$
+\begin{aligned}
+UpperChannel &- \text{Upper regression channel.}\\
+LowerChannel &- \text{Lower regression channel.}\\
+\hat{y} &- \text{Latest fitted regression value.}\\
+STDV &- \text{Standard deviation of the regression residuals.}\\
+M &- \text{Channel multiplier.}
+\end{aligned}
+$$
+
 The forecast is calculated by extending the regression equation beyond the latest observation:
 
 $$
@@ -162,10 +202,13 @@ The whole calculation process:
 6. Calculate the residual sum of squares and total sum of squares.
 7. Calculate the coefficient of determination (R-Squared) using the residual and total sum of squares.
 8. Calculate the regression standard error using the residual sum of squares and degrees of freedom.
-9. Calculate the forecast by extending the regression equation beyond the latest observation.
-10. Store the latest fitted regression values in `RegressionBuffer[]` and display the forecast as a projected chart object.
-11. Display the latest regression statistics in the on-chart statistics panel.
-12. Repeat the calculations for each available rolling window.
+9. Calculate the residual standard deviation separately for the regression channels.
+10. Calculate the upper and lower channels using the residual standard deviation and channel multiplier, when channel display is enabled.
+11. Calculate the forecast by extending the regression equation beyond the latest observation.
+12. Store the fitted regression values and channel values in their respective indicator buffers.
+13. Display the forecast as a projected chart object.
+14. Display the latest regression statistics in the on-chart statistics panel.
+15. Repeat the calculations for each available rolling window.
 
 Usage notes:
 
@@ -176,9 +219,13 @@ Usage notes:
 - A positive residual indicates that the observed price is above the regression model's predicted value. A negative residual indicates that it is below.
 - A lower standard error indicates that observed prices are generally closer to the regression line.
 - The standard error is expressed in the same units as the selected applied price.
+- The regression channels measure the dispersion of observed prices around the fitted regression line using the standard deviation of the residuals.
+- Increasing the channel multiplier widens the upper and lower channels, while decreasing it narrows them.
+- Setting `ShowChannels` to `false` hides both channels without affecting the regression line, forecast, or statistics panel.
 - The forecast represents a linear projection of the current regression model and does not guarantee future price behaviour.
 - The fitted regression line is displayed directly over the price chart.
 - The forecast is displayed as a dashed line extending beyond the latest observation.
+- The upper and lower regression channels are displayed as optional lines around the fitted regression line.
 - The statistics panel displays the latest slope, intercept, R-Squared, residual, standard error, and forecast.
 - The selected lookback period must be at least `3`.
 - The forecast period must be greater than `0`.
@@ -201,4 +248,4 @@ Misc Information:
 - Indicator type: Statistical indicator
 - Calculation method: Ordinary Least Squares (OLS) linear regression
 - Calculation type: Rolling Window
-- Display: Main chart with on-chart statistics panel and forecast projection
+- Display: Main chart with optional STDV channels, on-chart statistics panel, and forecast projection
