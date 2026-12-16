@@ -20,6 +20,10 @@
 // Indicator Buffers
 double RegressionBuffer[];
 
+// Channels
+double UpperChannelBuffer[];
+double LowerChannelBuffer[];
+
 struct LinearRegression{
     double Slope;
     double Intercept;
@@ -30,14 +34,26 @@ struct LinearRegression{
 };
 
 #property indicator_chart_window
-#property indicator_buffers 1
-#property indicator_plots   1
+#property indicator_buffers 3
+#property indicator_plots   3
 
 #property indicator_label1  "Linear Regression: Fitted Line"
 #property indicator_type1   DRAW_LINE
 #property indicator_color1  clrRed
 #property indicator_style1  STYLE_SOLID
 #property indicator_width1  2
+
+#property indicator_label2  "Upper Regression Channel"
+#property indicator_type2   DRAW_LINE
+#property indicator_color2  clrBlue
+#property indicator_style2  STYLE_SOLID
+#property indicator_width2  2
+
+#property indicator_label3  "Lower Regression Channel"
+#property indicator_type3   DRAW_LINE
+#property indicator_color3  clrBlue
+#property indicator_style3  STYLE_SOLID
+#property indicator_width3  2
 
 // Objects
 string ObjectFName = "Linear Regression Forecast";
@@ -63,6 +79,10 @@ input int                   NPeriod      = 20;          // N Period
 input group                 "Forecast Settings"
 input int                   ForecastP    = 1;           // Forecast Period
 
+input group                 "Channels Settings"
+input bool                  ShowChannels = true;        // Show Channels
+input double                ChannelMult  = 2.0;         // STDV
+
 //+-----------------------------------------------------------+
 //+-----------------------------------------------------------+
 // OnInit() Function
@@ -77,10 +97,23 @@ int OnInit(void){
         Print("Forecast Period is invalid");
         return INIT_PARAMETERS_INCORRECT;
     }
+
+    if(ChannelMult <= 0.0){
+        Print("Invalid STDV settings");
+        return INIT_PARAMETERS_INCORRECT;
+    }
     
     SetIndexBuffer(0, RegressionBuffer, INDICATOR_DATA);
+    SetIndexBuffer(1, UpperChannelBuffer, INDICATOR_DATA);
+    SetIndexBuffer(2, LowerChannelBuffer, INDICATOR_DATA);
+    
     ArraySetAsSeries(RegressionBuffer, true);
+    ArraySetAsSeries(UpperChannelBuffer, true);
+    ArraySetAsSeries(LowerChannelBuffer, true);
+    
     PlotIndexSetDouble(0, PLOT_EMPTY_VALUE, EMPTY_VALUE);
+    PlotIndexSetDouble(1, PLOT_EMPTY_VALUE, EMPTY_VALUE);
+    PlotIndexSetDouble(2, PLOT_EMPTY_VALUE, EMPTY_VALUE)
 
     CreateStatisticsPanel();
 
@@ -216,6 +249,45 @@ void DrawForecast(
     ObjectSetInteger(0, ObjectFName, OBJPROP_SELECTABLE, false);
 }
 
+// Channels
+void CalculateChannels(
+    const double &open[],
+    const double &high[],
+    const double &low[],
+    const double &close[],
+    const int    rates_total
+){
+    ArrayInitialize(UpperChannelBuffer, EMPTY_VALUE);
+    ArrayInitialize(LowerChannelBuffer, EMPTY_VALUE);
+
+    if(!ShowChannels){
+        return;
+    }
+
+    for(int i = 0; i <= rates_total - NPeriod; i++){
+        LinearRegression Result = CalculateLinearRegression(open, high, low, close, i);
+
+        double SumSquaredResiduals = 0.0;
+
+        for(int j = 0; j < NPeriod; j++){
+            double X = NPeriod - 1 - j;
+            double Y = GetAppliedPrice(Applied, open, high, low, close, i + j);
+
+            double PredictedY = Result.Intercept + Result.Slope * X;
+            double Residual   = Y - PredictedY;
+
+            SumSquaredResiduals += Residual * Residual;
+        }
+
+        double STDV = MathSqrt(SumSquaredResiduals / NPeriod);
+
+        double RegressionValue = Result.Intercept + Result.Slope * (NPeriod - 1);
+
+        UpperChannelBuffer[i] = RegressionValue + (STDV * ChannelMult);
+        LowerChannelBuffer[i] = RegressionValue - (STDV * ChannelMult);
+    }
+}
+
 // Statistics Panel
 void CreateStatisticsPanel(){
     for(int i = 0; i < ArraySize(PanelLabels); i++){
@@ -298,6 +370,8 @@ int  OnCalculate(
     CalculateRegressionLine(open, high, low, close, rates_total);
     
     DrawForecast(time, open, high, low, close);
+
+    CalculateChannels(open, high, low, close, rates_total);
 
     UpdateStatisticsPanel(open, high, low, close);
 
