@@ -6,7 +6,7 @@
 #property   copyright   "Copyright 2026, Kaloyan L" 
 #property   link        "https://github.com/K9-cmd"
 
-#property   description "Simple indicator that displays complete Linear Regression"
+#property   description "Simple indicator that displays complete Weighted Linear Regression"
 
 #property   version     "1.00"
 #property   strict
@@ -113,7 +113,7 @@ int OnInit(void){
     
     PlotIndexSetDouble(0, PLOT_EMPTY_VALUE, EMPTY_VALUE);
     PlotIndexSetDouble(1, PLOT_EMPTY_VALUE, EMPTY_VALUE);
-    PlotIndexSetDouble(2, PLOT_EMPTY_VALUE, EMPTY_VALUE)
+    PlotIndexSetDouble(2, PLOT_EMPTY_VALUE, EMPTY_VALUE);
 
     CreateStatisticsPanel();
 
