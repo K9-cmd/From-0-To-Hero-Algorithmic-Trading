@@ -7,9 +7,7 @@
 
 A collection of custom MQL5 indicators, statistical tools, mathematical implementations, and reusable modules for algorithmic trading.
 
-This project focuses on understanding and implementing quantitative concepts through clean code, mathematical accuracy, and proper documentation.
-
----
+This project is created just to save and preserve my creations to use them later, open repo for the purpose if someone finds it useful, they can have it ;)
 
 ## Project Scope
 
@@ -32,7 +30,8 @@ From-0-To-Hero-Algorithmic-Trading/
 │   └── MQL5/
 │       ├── Momentum/
 │       ├── Statistics/
-│       └── ...
+│       ├── Regressions/
+│       └── Husrt_Exponent/
 │
 ├── Modules/
 │   └── MQL5/
@@ -47,36 +46,36 @@ From-0-To-Hero-Algorithmic-Trading/
 
 ## Development Standards
 
-Implementations aim to follow a consistent set of coding practices:
+Anything i ever code i try to keep consistent readable format of code, using comments to separate logic and ease up eye soreness. The code can get bigger, complicated but i aim for readability. 
 
-- Modular code with separate calculation functions.
-- Clear naming conventions and readable structure.
-- Proper input validation and boundary checks.
-- Correct indicator buffer initialization and management.
-- Avoiding unnecessary calculations and code duplication.
-- Mathematical formulas documented alongside their implementations.
+- Everything in this repo is also updated and maintained constantly if it needs to, so updates such as bug fixes, new functions and new features are to follow up.
+- Artificial Intelligence is not used across the developement of any module, everything is purely hand-coded and i want to keep it that way to actually gain experience in coding.
+- I try to keep stuff in order as much as i can, sometimes i leave small cosmetical mistakes such as typos inside descriptions and mistakes that does not affect performance of the program. (i try to fix them wherever i can, bare with me)
+
+
 
 ## Testing & Quality Control
-Each implementation is released only when it compiles with 0 errors and 0 warnings as minimum benchmark, most if not all tools currently stored here should be checked individually for working calculations and display of data.
+Each program no matter if its indicator, a library, or a indicator or whatever other type must compile clean. What does that mean? It must not have ANY warnings or errors for it to be committed to this repo. Sometimes problems escape the compiler and sometimes i mess up the mathematical calculations which leads to the indicator being committed with errors that i just didn't see. Please report any bugs you find, any typos and anything that doesn't look right, i will try to get back to it ASAP. 
 
 Personally i just upload them when i verified the following points:
 
 - Compiles 0 errors and 0 warnings (Ofcourse doesn't always prove that it works correctly)
 - No library <include> problems or indirect problems caused from 3rd party modules
 - Correct calculation and code structure
-- Sufficient error handling
+- Sufficient error handling (error checks in inputs, error validation and proper back-up in case of critical failure)
 
 Therefore you should always perform tests and treat any file here stored as not fully tested and proven to work. Please backtest them before trusting them with your own money!
 
 ## Roadmap
-
-Planned development includes:
+The official target for this repo and overall developement in my github is to accumulate indicators, libraries and EA's to use in my trading and investing. I do upload most of it for free just because idc if anyone uses it or not. But however im not responsible for any losses caused by my solutions as per License.
 
 - Expanding the technical indicator collection.
 - Developing statistical and mathematical tools.
 - Building reusable MQL5 modules and libraries.
 - Improving testing and verification.
 - Exploring more advanced algorithmic trading concepts.
+- Learning Advanced programming
+- Building up knowledge base
 
 ## Bug Reports & Feedback
 
@@ -88,10 +87,6 @@ Please include the affected implementation, a description of the problem, and st
 
 All contributions and proposed changes are subject to maintainer review.
 
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
 ## Disclaimer
 
 All code and implementations are provided for educational and informational purposes only.
@@ -101,3 +96,5 @@ Nothing in this repository constitutes financial or investment advice. Trading i
 Backtests may be affected by overfitting, look-ahead bias, survivorship bias, and unrealistic execution assumptions.
 
 The software is provided "as is", without warranties of any kind. Users are responsible for testing and verifying implementations before use and for their own trading decisions.
+
+This project is licensed under the [MIT License](LICENSE).
