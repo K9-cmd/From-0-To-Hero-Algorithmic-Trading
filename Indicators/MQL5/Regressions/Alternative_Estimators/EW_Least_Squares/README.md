@@ -68,11 +68,11 @@ The normalization factor ensures that the sum of the observation weights equals 
 The weighted means of the observation indices and applied prices are calculated using the following formulas:
 
 $$
-\bar{x}_w = \frac{\sum_{j=0}^{N-1}w_j^*x_j}{\sum_{j=0}^{N-1}w_j^*}
+\bar{x}{w} = \frac{\sum{j=0}^{N-1} w_{j}^{} x_{j}}{\sum_{j=0}^{N-1} w_{j}^{}}
 $$
 
 $$
-\bar{y}_w = \frac{\sum_{j=0}^{N-1}w_j^*y_j}{\sum_{j=0}^{N-1}w_j^*}
+\bar{y}{w} = \frac{\sum{j=0}^{N-1} w_{j}^{} y_{j}}{\sum_{j=0}^{N-1} w_{j}^{}}
 $$
 
 Where:
@@ -91,12 +91,7 @@ $$
 The regression slope is calculated using the following formula:
 
 $$
-\beta_1 =
-\frac{
-\sum_{j=0}^{N-1}w_j^*(x_j-\bar{x}_w)(y_j-\bar{y}_w)
-}{
-\sum_{j=0}^{N-1}w_j^*(x_j-\bar{x}_w)^2
-}
+\beta_{1} = \frac{\sum_{j=0}^{N-1} w_{j}^{}(x_{j}-\bar{x}{w})(y{j}-\bar{y}{w})}{\sum{j=0}^{N-1} w_{j}^{}(x_{j}-\bar{x}_{w})^{2}}
 $$
 
 Where:
