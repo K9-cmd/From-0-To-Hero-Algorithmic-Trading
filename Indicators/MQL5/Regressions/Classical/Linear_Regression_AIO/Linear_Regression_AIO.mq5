@@ -6,7 +6,7 @@
 #property   copyright   "Copyright 2026, Kaloyan L" 
 #property   link        "https://github.com/K9-cmd"
 
-#property   description "Simple indicator that displays complete Weighted Linear Regression"
+#property   description "Simple indicator that displays complete Linear Regression"
 
 #property   version     "1.00"
 #property   strict
