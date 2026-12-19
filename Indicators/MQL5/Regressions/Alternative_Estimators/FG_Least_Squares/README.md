@@ -104,18 +104,16 @@ $$
 
 The transformed observations are then used to calculate the FGLS regression coefficients.
 
-The regression intercept and slope are calculated using the following equations:
-
-The regression intercept and slope are calculated using the following equations:
+The regression intercept is calculated using the following formula:
 
 $$
-\beta_0 = \frac{(\sum Z^2)(\sum ZY^*) - (\sum ZX^*)(\sum X^*Y^*)}{(\sum Z^2)(\sum X^{*2}) - (\sum ZX^*)^2}
+\beta_{0} = \frac{(\sum Z^{2})(\sum ZY^{*}) - (\sum ZX^{*})(\sum X^{*}Y^{*})}{(\sum Z^{2})(\sum (X^{*})^{2}) - (\sum ZX^{*})^{2}}
 $$
 
 The regression slope is calculated as:
 
 $$
-\beta_1 = \frac{(\sum Z^2)(\sum X^*Y^*) - (\sum ZX^*)(\sum ZY^*)}{(\sum Z^2)(\sum X^{*2}) - (\sum ZX^*)^2}
+\beta_{1} = \frac{(\sum Z^{2})(\sum X^{*}Y^{*}) - (\sum ZX^{*})(\sum ZY^{*})}{(\sum Z^{2})(\sum (X^{*})^{2}) - (\sum ZX^{*})^{2}}
 $$
 
 Where:
