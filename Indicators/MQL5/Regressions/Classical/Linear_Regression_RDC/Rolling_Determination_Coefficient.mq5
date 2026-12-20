@@ -115,7 +115,7 @@ void CalculateR2(
 
         R2 = MathMax(0.0, MathMin(1.0, R2));
 
-        R2Buffer[i] = R2
+        R2Buffer[i] = R2;
     }
 }
 

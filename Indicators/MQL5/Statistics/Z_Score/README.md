@@ -16,10 +16,10 @@ $$
 Where:
 
 $$
-- \(Z_t\) - Current Z-Score value.
-- \(x_t\) - Current applied price.
-- \(\mu_t\) - Rolling arithmetic mean over the selected period.
-- \(\sigma_t\) - Rolling population standard deviation over the selected period.
+- \(Z_{t}\) - Current Z-Score value.
+- \(x_{t}\) - Current applied price.
+- \(\mu_{t}\) - Rolling arithmetic mean over the selected period.
+- \(\sigma_{t}\) - Rolling population standard deviation over the selected period.
 $$
 
 The whole calculation process:
