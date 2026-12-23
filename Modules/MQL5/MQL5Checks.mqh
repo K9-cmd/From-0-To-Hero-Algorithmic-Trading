@@ -5,63 +5,103 @@
 #property   copyright   "Copyright 2026, Kaloyan L."
 #property   description "Library to debug and run checks across native MQL5 components"
 
+#ifndef MQL5_CHECKS_MQH
+#define MQL5_CHECKS_MQH
+
 //+-----------------------------------------------------------+
 //+-----------------------------------------------------------+
 // Switches automation
 double GetAppliedPrice(ENUM_APPLIED_PRICE Applied_Price, const double &open[], const double &high[], const double &low[], const double &close[], int i){
+    
+    if(i < 0 || i >= ArraySize(open) || i >= ArraySize(high) || i >= ArraySize(low) || i >= ArraySize(close)){
+        return EMPTY_VALUE;
+    }
+
+    double Result = EMPTY_VALUE;
+    
     switch(Applied_Price){
         case PRICE_OPEN:
-            return open[i];
+            Result = open[i];
+            break;
 
         case PRICE_HIGH:
-            return high[i];
+            Result = high[i];
+            break;
 
         case PRICE_LOW:
-            return low[i];
+            Result = low[i];
+            break;
 
         case PRICE_CLOSE:
-            return close[i];
+            Result = close[i];
+            break;
 
         case PRICE_MEDIAN:
-            return (high[i] + low[i]) / 2.0;
+            Result = (high[i] + low[i]) / 2.0;
+            break;
 
         case PRICE_TYPICAL:
-            return (high[i] + low[i] + close[i]) / 3.0;
+            Result = (high[i] + low[i] + close[i]) / 3.0;
+            break;
 
         case PRICE_WEIGHTED:
-            return (high[i] + low[i] + (2.0 * close[i])) / 4.0;
+            Result = (high[i] + low[i] + (2.0 * close[i])) / 4.0;
+            break;
 
         default:
-            return close[i];
+            Result = close[i];
+            break;
     }
+
+    if(!MathIsValidNumber(Result) || Result == EMPTY_VALUE){
+        return EMPTY_VALUE;
+    }
+
+    return Result;
 }
 
 // DeInit() Function exit reasons
 string GetDeinitReasonText(const int reason){
-   switch(reason)
-   {
-      case REASON_ACCOUNT:
-         return "Account was changed";
+    
+    string ProgramName = MQLInfoString(MQL_PROGRAM_NAME);
+    string Result = "";
 
-      case REASON_CHARTCHANGE:
-         return "Symbol or timeframe was changed";
+    switch(reason)
+    {
+        case REASON_ACCOUNT:
+            Result = "Account was changed";
+            break;
 
-      case REASON_CHARTCLOSE:
-         return "Chart was closed";
+        case REASON_CHARTCHANGE:
+            Result = "Symbol or timeframe was changed";
+            break;
 
-      case REASON_PARAMETERS:
-         return "Input-parameter was changed";
+        case REASON_CHARTCLOSE:
+            Result = "Chart was closed";
+            break;
 
-      case REASON_RECOMPILE:
-         return "Program " + __FILE__ + " was recompiled";
+        case REASON_PARAMETERS:
+            Result = "Input-parameter was changed";
+            break;
 
-      case REASON_REMOVE:
-         return "Program " + __FILE__ + " was removed from chart";
+        case REASON_RECOMPILE:
+            Result = "Program " + ProgramName + " was recompiled";
+            break;
 
-      case REASON_TEMPLATE:
-         return "New template was applied to chart";
+        case REASON_REMOVE:
+            Result = "Program " + ProgramName + " was removed from chart";
+            break;
 
-      default:
-         return "Unexpected reason";
-   }
+        case REASON_TEMPLATE:
+            Result = "New template was applied to chart";
+            break;
+
+        default:
+            Result = "Unexpected reason";
+            break;
+    }
+
+    return Result;
 }
+
+#endif // MQL5_CHECKS_MQH
