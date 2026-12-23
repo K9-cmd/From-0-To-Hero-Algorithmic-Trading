@@ -136,25 +136,24 @@ void SetArraysAsSeries(
     const datetime &time[]
 ){
     if(!ArrayGetAsSeries(open)){
-        SetArrayAsSeries(open, true));
+        ArraySetAsSeries(open, true);
     }
 
     if(!ArrayGetAsSeries(high)){
-        SetArrayAsSeries(high, true);
+        ArraySetAsSeries(high, true);
     }
 
     if(!ArrayGetAsSeries(low)){
-        SetArrayAsSeries(low, true);
+        ArraySetAsSeries(low, true);
     }
 
     if(!ArrayGetAsSeries(close)){
-        SetArrayAsSeries(close, true);
+        ArraySetAsSeries(close, true);
     }
 
     if(!ArrayGetAsSeries(time)){
-        SetArrayAsSeries(time, true);
+        ArraySetAsSeries(time, true);
     }
 }
-
 
 #endif // MQL5_CHECKS_MQH

@@ -136,11 +136,21 @@ void CalculateER(
     }
 
     for(int i = rates_total - ERPeriod - 1; i >= 0; i--){
-        if(NCBuffer[i] == EMPTY_VALUE || TMBuffer[i] == EMPTY_VALUE || TMBuffer[i] == 0.0){
+        if(NCBuffer[i] == EMPTY_VALUE || TMBuffer[i] == EMPTY_VALUE || TMBuffer[i] <= 0.0){
             continue;
         }
 
-        OutputBuffer[i] = NCBuffer[i] / TMBuffer[i];
+        if(!MathIsValidNumber(NCBuffer[i]) || !MathIsValidNumber(TMBuffer[i])){
+            continue;
+        }
+
+        double ER = NCBuffer[i] / TMBuffer[i];
+
+        if(!MathIsValidNumber(ER)){
+            continue;
+        }
+
+        OutputBuffer[i] = MathMax(0.0, MathMin(1.0, ER));
     }
 }
 
