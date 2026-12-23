@@ -2,7 +2,7 @@
 
 [![Language: MQL5](https://img.shields.io/badge/Language-MQL5-blue)](https://www.mql5.com/en/docs)
 [![Platform: MetaTrader 5](https://img.shields.io/badge/Platform-MetaTrader%205-blue)](https://www.metatrader5.com/)
-[![Indicators: 25](https://img.shields.io/badge/Indicators-25-informational)](#indicator-catalog)
+[![Indicators: 32](https://img.shields.io/badge/Indicators-32-informational)](#indicator-catalog)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Status: In Development](https://img.shields.io/badge/Status-In%20Development-orange)](#roadmap)
 
@@ -33,7 +33,7 @@ Every indicator comes with its own documentation: the formula, the inputs, the s
 
 ## Highlights
 
-- **25 indicators** across momentum, statistics, regression analysis and persistence measurement.
+- **32 indicators** across momentum, statistics, regression analysis and persistence measurement.
 - **Documented individually.** Each indicator folder has a README with the mathematics, inputs, calculation steps and usage notes.
 - **Readable, consistent code.** Shared structure, clear separation of logic and input validation throughout.
 - **Source code only.** Nothing is distributed precompiled, so you always build against your own terminal.
@@ -43,57 +43,7 @@ Every indicator comes with its own documentation: the formula, the inputs, the s
 
 ## Indicator Catalog
 
-Click an indicator to open its documentation and source.
-
-### Momentum
-
-| Indicator | Folder |
-| --- | --- |
-| Commodity Channel Index (CCI) | [Commodity_Channel_Index](Indicators/MQL5/Momentum/Commodity_Channel_Index) |
-| Know Sure Thing (KST) | [Know_Sure_Thing](Indicators/MQL5/Momentum/Know_Sure_Thing) |
-| Percentage Price Oscillator (PPO) | [Percentage_Price_Oscillator](Indicators/MQL5/Momentum/Percentage_Price_Oscillator) |
-| Rate of Change (ROC) | [Rate_of_Change](Indicators/MQL5/Momentum/Rate_of_Change) |
-| Relative Vigor Index (RVI) | [Relative_Vigor_Index](Indicators/MQL5/Momentum/Relative_Vigor_Index) |
-| Stochastic Momentum Index (SMI) | [Stochastic_Momentum_Index](Indicators/MQL5/Momentum/Stochastic_Momentum_Index) |
-
-### Statistics
-
-| Indicator | Folder |
-| --- | --- |
-| Rolling Autocorrelation | [Autocorrelation](Indicators/MQL5/Statistics/Autocorrelation) |
-| Kaufman's Efficiency Ratio | [Efficiency_Ratio](Indicators/MQL5/Statistics/Efficiency_Ratio) |
-| Rolling Beta | [Rolling_Beta](Indicators/MQL5/Statistics/Rolling_Beta) |
-| Rolling Correlation | [Rolling_Correlation](Indicators/MQL5/Statistics/Rolling_Correlation) |
-| Rolling Kurtosis | [Rolling_Kurtosis](Indicators/MQL5/Statistics/Rolling_Kurtosis) |
-| Rolling Skewness | [Rolling_Skewness](Indicators/MQL5/Statistics/Rolling_Skewness) |
-| Rolling Variance Ratio | [Variance_Ratio](Indicators/MQL5/Statistics/Variance_Ratio) |
-| Z-Score | [Z_Score](Indicators/MQL5/Statistics/Z_Score) |
-
-### Regressions: Classical
-
-| Indicator | Folder |
-| --- | --- |
-| Linear Regression (all-in-one) | [Linear_Regression_AIO](Indicators/MQL5/Regressions/Classical/Linear_Regression_AIO) |
-| Linear Regression Forecast | [Linear_Regression_Forecast](Indicators/MQL5/Regressions/Classical/Linear_Regression_Forecast) |
-| Linear Regression Intercept | [Linear_Regression_Intercept](Indicators/MQL5/Regressions/Classical/Linear_Regression_Intercept) |
-| Linear Regression Residual | [Linear_Regression_Residual](Indicators/MQL5/Regressions/Classical/Linear_Regression_Residual) |
-| Regression Standard Error | [Linear_Regression_SE](Indicators/MQL5/Regressions/Classical/Linear_Regression_SE) |
-| Rolling Linear Regression R² | [RollingDeterminationCoefficient](Indicators/MQL5/Regressions/Classical/RollingDeterminationCoefficient) |
-| Rolling Linear Regression Channel | [RollingLinearRegressionChannel](Indicators/MQL5/Regressions/Classical/RollingLinearRegressionChannel) |
-| Rolling Linear Regression Slope | [RollingLinearRegressionSlope](Indicators/MQL5/Regressions/Classical/RollingLinearRegressionSlope) |
-
-### Regressions: Alternative Estimators
-
-| Indicator | Folder |
-| --- | --- |
-| Exponentially Weighted Linear Regression | [EW_Least_Squares](Indicators/MQL5/Regressions/Alternative_Estimators/EW_Least_Squares) |
-| Weighted Linear Regression | [Weighted_Least_Squares](Indicators/MQL5/Regressions/Alternative_Estimators/Weighted_Least_Squares) |
-
-### Persistence
-
-| Indicator | Folder |
-| --- | --- |
-| Hurst Exponent | [Hurst_Exponent](Indicators/MQL5/Hurst_Exponent) |
+The full list of indicators, grouped by category, is in [CATALOG.md](CATALOG.md).
 
 ---
 
@@ -132,6 +82,7 @@ From-0-To-Hero-Algorithmic-Trading/
 ├── Modules/
 │   └── MQL5/                 # Shared helper libraries (MQL5Checks.mqh, ...)
 │
+├── CATALOG.md
 ├── LICENSE
 └── README.md
 ```

@@ -136,23 +136,23 @@ void SetArraysAsSeries(
     const datetime &time[]
 ){
     if(!ArrayGetAsSeries(open)){
-        SetArrayAsSeries(open, high, low, close, time);
+        SetArrayAsSeries(open, true));
     }
 
     if(!ArrayGetAsSeries(high)){
-        SetArrayAsSeries(open, high, low, close, time);
+        SetArrayAsSeries(high, true);
     }
 
     if(!ArrayGetAsSeries(low)){
-        SetArrayAsSeries(open, high, low, close, time);
+        SetArrayAsSeries(low, true);
     }
 
     if(!ArrayGetAsSeries(close)){
-        SetArrayAsSeries(open, high, low, close, time);
+        SetArrayAsSeries(close, true);
     }
 
     if(!ArrayGetAsSeries(time)){
-        SetArrayAsSeries(open, high, low, close, time);
+        SetArrayAsSeries(time, true);
     }
 }
 
