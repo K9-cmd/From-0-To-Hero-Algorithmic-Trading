@@ -181,10 +181,7 @@ int  OnCalculate(
         return 0;
     }
 
-    ArraySetAsSeries(open, true);
-    ArraySetAsSeries(high, true);
-    ArraySetAsSeries(low, true);
-    ArraySetAsSeries(close, true);
+    SetArraysAsSeries(open, high, low, close, time);
 
     CalculateMean(open, high, low, close, MeanBuffer, rates_total);
     CalculateSTDV(open, high, low, close, MeanBuffer, STDVBuffer, rates_total);

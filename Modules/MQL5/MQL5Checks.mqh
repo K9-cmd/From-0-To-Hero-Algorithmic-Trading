@@ -104,4 +104,57 @@ string GetDeinitReasonText(const int reason){
     return Result;
 }
 
+// Prev-Calculated
+int GetCalculationStart(
+    const int rates_total,
+    const int prev_calculated,
+    const int min_bars
+){
+    if(min_bars <= 0 || rates_total < min_bars){
+        return -1;
+    }
+
+    int Start = rates_total - min_bars;
+
+    if(prev_calculated > 0 && prev_calculated <= rates_total){
+        Start = rates_total - prev_calculated;
+
+        if(Start > rates_total - min_bars){
+            Start = rates_total - min_bars;
+        }
+    }
+
+    return Start;
+}
+
+// Setting Series
+void SetArraysAsSeries(
+    const double &open[],
+    const double &high[],
+    const double &low[],
+    const double &close[],
+    const datetime &time[]
+){
+    if(!ArrayGetAsSeries(open)){
+        SetArrayAsSeries(open, high, low, close, time);
+    }
+
+    if(!ArrayGetAsSeries(high)){
+        SetArrayAsSeries(open, high, low, close, time);
+    }
+
+    if(!ArrayGetAsSeries(low)){
+        SetArrayAsSeries(open, high, low, close, time);
+    }
+
+    if(!ArrayGetAsSeries(close)){
+        SetArrayAsSeries(open, high, low, close, time);
+    }
+
+    if(!ArrayGetAsSeries(time)){
+        SetArrayAsSeries(open, high, low, close, time);
+    }
+}
+
+
 #endif // MQL5_CHECKS_MQH

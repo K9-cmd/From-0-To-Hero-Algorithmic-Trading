@@ -165,10 +165,7 @@ int  OnCalculate(
         return 0;
     }
 
-    ArraySetAsSeries(open, true);
-    ArraySetAsSeries(high, true);
-    ArraySetAsSeries(low, true);
-    ArraySetAsSeries(close, true);
+    SetArraysAsSeries(open, high, low, close, time);
 
     CalculateNetChange(open, high, low, close, NetChangeBuffer, rates_total);
     CalculateTotalMovement(open, high, low, close, TotalMovementBuffer, rates_total);

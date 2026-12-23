@@ -244,11 +244,7 @@ int  OnCalculate(
 
     ArrayInitialize(BetaBuffer, EMPTY_VALUE);
 
-    ArraySetAsSeries(time, true);
-    ArraySetAsSeries(open, true);
-    ArraySetAsSeries(high, true);
-    ArraySetAsSeries(low, true);
-    ArraySetAsSeries(close, true);
+    SetArraysAsSeries(open, high, low, close, time);
 
     if(!GetSecondSymbolData(rates_total)){
         return rates_total;

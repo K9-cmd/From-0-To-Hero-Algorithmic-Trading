@@ -484,11 +484,7 @@ int  OnCalculate(
         return 0;
     }
 
-    ArraySetAsSeries(time, true);
-    ArraySetAsSeries(open, true);
-    ArraySetAsSeries(high, true);
-    ArraySetAsSeries(low, true);
-    ArraySetAsSeries(close, true);
+    SetArraysAsSeries(open, high, low, close, time);
 
     CalculateRegressionLine(open, high, low, close, rates_total);
     

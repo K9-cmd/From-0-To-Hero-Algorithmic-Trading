@@ -177,10 +177,7 @@ int  OnCalculate(
 
     ArrayInitialize(ACCBuffer, EMPTY_VALUE);
 
-    ArraySetAsSeries(open, true);
-    ArraySetAsSeries(high, true);
-    ArraySetAsSeries(low, true);
-    ArraySetAsSeries(close, true);
+    SetArraysAsSeries(open, high, low, close, time);
 
     CalculateReturns(open, high, low, close, ReturnsBuffer, rates_total);
     CalculateAC(ReturnsBuffer, ACCBuffer, NPeriod, Lag, rates_total);

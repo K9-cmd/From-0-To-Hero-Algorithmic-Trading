@@ -227,10 +227,7 @@ int  OnCalculate(
         return 0;
     }
 
-    ArraySetAsSeries(open, true);
-    ArraySetAsSeries(high, true);
-    ArraySetAsSeries(low, true);
-    ArraySetAsSeries(close, true);
+    SetArraysAsSeries(open, high, low, close, time);
 
     CalculateReturns(open, high, low, close, rates_total);
     CalculateMPR(ReturnsBuffer, MultiPeriodReturnsBuffer, rates_total);

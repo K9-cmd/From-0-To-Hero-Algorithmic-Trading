@@ -113,10 +113,7 @@ int  OnCalculate(
    const long&      volume[],          
    const int&       spread[]           
 ){
-    ArraySetAsSeries(open, true);
-    ArraySetAsSeries(high, true);
-    ArraySetAsSeries(low, true);
-    ArraySetAsSeries(close, true);
+    SetArraysAsSeries(open, high, low, close, time);
 
     if(rates_total < NPeriod + NSignalP + FirstSM + SecondSM){
         Print("Not enough data");

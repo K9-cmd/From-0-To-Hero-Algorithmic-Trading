@@ -213,10 +213,7 @@ int  OnCalculate(
    const long&      volume[],          
    const int&       spread[]           
 ){
-    ArraySetAsSeries(open, true);
-    ArraySetAsSeries(high, true);
-    ArraySetAsSeries(low, true);
-    ArraySetAsSeries(close, true);
+    SetArraysAsSeries(open, high, low, close, time);
 
     int MaxLookback = ROCPeriodOne + SMAPeriodOne;
 
