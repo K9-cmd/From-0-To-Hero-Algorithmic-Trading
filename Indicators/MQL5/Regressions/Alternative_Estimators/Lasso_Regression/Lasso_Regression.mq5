@@ -418,6 +418,10 @@ int  OnCalculate(
 
 void OnDeinit(const int reason){
     ObjectDelete(0, ObjectFName);
+
+    for(int i = 0; i < ArraySize(PanelLabels); i++){
+        ObjectDelete(0, PanelPrefix + PanelLabels[i]);
+    }
     
     string Deinitreason = GetDeinitReasonText(reason);
     Print(Deinitreason);
