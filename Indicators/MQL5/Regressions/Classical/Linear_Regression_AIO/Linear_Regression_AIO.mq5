@@ -73,6 +73,7 @@ string PanelLabels[] = {
 // Inputs
 
 input group                 "General Settings"
+input bool                  ShowPanel    = true;        // Show Statistics Panel
 input ENUM_APPLIED_PRICE    Applied      = PRICE_CLOSE; // Applied Price
 input int                   NPeriod      = 20;          // N Period
 
@@ -290,6 +291,10 @@ void CalculateChannels(
 
 // Statistics Panel
 void CreateStatisticsPanel(){
+    if(!ShowPanel){
+        return;
+    }
+
     for(int i = 0; i < ArraySize(PanelLabels); i++){
         string LabelName = PanelPrefix + PanelLabels[i];
 
@@ -320,7 +325,11 @@ void UpdateStatisticsPanel(
     const double &high[],
     const double &low[],
     const double &close[]
-){
+){  
+    if(!ShowPanel){
+        return;
+    }
+
     LinearRegression Result = CalculateLinearRegression(open, high, low, close, 0);
 
     string Values[];
